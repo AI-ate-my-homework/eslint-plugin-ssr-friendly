@@ -186,12 +186,12 @@ const reportReference = (context, rule) => (reference) => {
 const createFn = (rule) => (context) => {
   return {
     Program() {
-      const filename = context.getFilename();
+      const filename = context.filename;
       if (/\.test\.(js|ts)x?$/.test(filename)) {
         return;
       }
 
-      const sourceCode = context.getSourceCode();
+      const sourceCode = context.sourceCode;
       const scope = sourceCode.getScope(sourceCode.ast);
 
       // Report variables declared elsewhere (ex: variables defined as "global" by eslint)
